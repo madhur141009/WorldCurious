@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #070709;
+  --bg-carbon: #0c0d12;
+  --surface-card: #11131a;
+  --accent-amber: #f59e0b;
+  --accent-cyan: #38bdf8;
+}
+
+html {
+  background-color: #070709;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background-color: #070709;
+  color: #f5f5f7;
+  margin: 0;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.font-geometric {
+  font-family: var(--font-display);
+  font-feature-settings: "kern" 1;
+}
+
+/* Subtle architectural grid background */
+.studio-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Subtle film grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ============================================================================
+   EFFECT #2 — Shared Multi-Card Cursor-Tracking Spotlight Bento System
+   Each card receives --card-x and --card-y in px relative to its own top-left,
+   allowing a single mouse cursor to illuminate adjacent borders simultaneously!
+   ============================================================================ */
+.bento-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px;
+  overflow: hidden;
+  --card-x: -999px;
+  --card-y: -999px;
+  --spot-alpha: 0;
+}
+
+/* Glowing proximity border layer */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-alpha);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    460px circle at var(--card-x) var(--card-y),
+    rgba(245, 158, 11, 0.78),
+    rgba(56, 189, 248, 0.42) 38%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+/* Inner card surface + soft inner spotlight */
+.bento-card-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  border-radius: calc(1.25rem - 1px);
+  background: linear-gradient(165deg, #10121a 0%, #0a0b10 100%);
+  overflow: hidden;
+}
+
+.bento-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-alpha);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    520px circle at var(--card-x) var(--card-y),
+    rgba(245, 158, 11, 0.085),
+    rgba(56, 189, 248, 0.045) 42%,
+    transparent 75%
+  );
+}
+
+/* ============================================================================
+   EFFECT #7 — Holographic Foil + 3D Perspective Tilt VIP Passes
+   ============================================================================ */
+.holo-stage {
+  perspective: 1200px;
+}
+
+.holo-vip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  --holo-o: 0;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.holo-vip-card:hover {
+  transition: transform 0.06s linear, box-shadow 0.35s ease;
+}
+
+/* Iridescent rainbow-metallic foil diffraction layer */
+.holo-foil-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(0.12 + var(--holo-o) * 0.78);
+  transition: opacity 0.35s ease;
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    conic-gradient(
+      from 45deg at var(--gx) var(--gy),
+      rgba(245, 158, 11, 0.36),
+      rgba(56, 189, 248, 0.38),
+      rgba(168, 85, 247, 0.34),
+      rgba(52, 211, 153, 0.3),
+      rgba(251, 113, 133, 0.34),
+      rgba(245, 158, 11, 0.36)
+    );
+  mix-blend-mode: color-dodge;
+}
+
+/* Specular spotlight glare */
+.holo-glare-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(var(--holo-o) * 0.85);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(251, 191, 36, 0.12) 28%,
+    transparent 68%
+  );
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================================
+   EFFECT #8 — Living Scene Masked Inside Giant Typography
+   ============================================================================ */
+@keyframes portal-aurora {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.portal-animated-fill {
+  background-image:
+    radial-gradient(circle at 30% 40%, rgba(56, 189, 248, 0.85), transparent 50%),
+    radial-gradient(circle at 72% 58%, rgba(245, 158, 11, 0.9), transparent 52%),
+    linear-gradient(120deg, #0ea5e9, #f59e0b, #ec4899, #38bdf8, #fbbf24);
+  background-size: 220% 220%;
+  animation: portal-aurora 7s ease-in-out infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Infinite marquee */
+@keyframes marquee-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 30s linear infinite;
+}
+
+/* Beam pulse animation for SaaS Bento */
+@keyframes beam-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.animate-beam {
+  stroke-dasharray: 18 102;
+  animation: beam-dash 2.4s linear infinite;
+}
+
+/* Footer giant wordmark */
+@keyframes wordmark-sheen {
+  0%, 100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+.studio-wordmark {
+  font-size: clamp(2.8rem, 13.5vw, 15.5rem);
+  color: transparent;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0.06) 20%,
+    rgba(245, 158, 11, 0.55) 44%,
+    rgba(56, 189, 248, 0.48) 56%,
+    rgba(255, 255, 255, 0.06) 78%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  animation: wordmark-sheen 10s ease-in-out infinite;
+}
+
+/* Hover-reactive editorial masthead inspired by oversized kinetic wordmarks. */
+.field-display-heading {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9.7vw, 8.75rem);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: .84;
+  user-select: none;
+}
+.field-word-row { display: block; white-space: nowrap; }
+.field-row-solid { color: #f3f3ee; }
+.field-row-outline {
+  margin-top: .035em;
+  color: transparent;
+  -webkit-text-stroke: 1.1px rgba(234, 238, 226, .66);
+}
+.field-letter {
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 78%;
+  transition: color .22s ease, transform .32s cubic-bezier(.2,.8,.2,1), -webkit-text-stroke-color .22s ease;
+  will-change: transform;
+  cursor: crosshair;
+}
+.field-letter:hover {
+  z-index: 2;
+  color: #c8ef74;
+  transform: translate3d(0,-.08em,0) rotate(-3deg) scale(1.04);
+  -webkit-text-stroke-color: #c8ef74;
+}
+.field-letter-drift { transform: translateY(-.045em) rotate(-1deg); }
+.field-space { display: inline-block; width: .27em; }
+.field-hero-photo {
+  transform: scale(1.02);
+  animation: field-hero-drift 24s ease-in-out infinite alternate;
+}
+@keyframes field-hero-drift {
+  from { transform: scale(1.02) translate3d(0,0,0); }
+  to { transform: scale(1.09) translate3d(-1%, -1.2%, 0); }
+}
+.field-microgrid {
+  background-size: 70px 70px;
+  background-image: linear-gradient(to right, rgba(220,245,207,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,245,207,.035) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 84%, transparent);
+}
+.field-status-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #c8ef74; }
+.field-status-dot::after { content:""; position:absolute; inset:-4px; border:1px solid #c8ef74; border-radius:50%; animation:pulse-ring 1.8s ease-out infinite; }
+.constellation-path { fill:none; stroke:rgba(200,239,116,.25); stroke-width:1; stroke-dasharray:4 7; animation: constellate 12s linear infinite; }
+.constellation-path-dim { opacity:.5; animation-direction:reverse; }
+.constellation-node { fill:#dfff93; filter:drop-shadow(0 0 5px rgba(200,239,116,.8)); animation:star-twinkle 3s ease-in-out infinite; }
+@keyframes constellate { to { stroke-dashoffset:-88; } }
+
+/* Non-commercial natural material specimen panels. */
+.mineral-foil { position:relative; overflow:hidden; isolation:isolate; }
+.mineral-foil::after {
+  content:""; position:absolute; inset:-1px; z-index:3; pointer-events:none;
+  background:conic-gradient(from var(--holo-angle, 145deg) at var(--holo-x,50%) var(--holo-y,50%), rgba(192,255,110,.24), rgba(77,199,255,.18), rgba(190,135,255,.22), rgba(250,198,114,.22), rgba(192,255,110,.24));
+  mix-blend-mode:color-dodge; opacity:var(--holo-opacity,0); transition:opacity .3s ease;
+}
+.mineral-foil:hover::after { opacity:.7; }
+
+:focus-visible {
+  outline: 1.5px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-beam,
+  .portal-animated-fill,
+  .studio-wordmark {
+    animation: none !important;
+  }
+  .holo-vip-card {
+    transform: none !important;
+  }
+}
